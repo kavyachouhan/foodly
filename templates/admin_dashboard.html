@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Admin Dashboard</h3>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="text-muted">Orders (7d)</div>
+      <div class="fs-3 fw-bold">{{ summary.orders or 0 }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3">
+      <div class="text-muted">Revenue (7d)</div>
+      <div class="fs-3 fw-bold">₹{{ '%.2f'|format(summary.revenue or 0) }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4 g-4">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Revenue by Day (7d)</h5>
+      <ul class="list-group list-group-flush">
+        {% for d in rev_by_day %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ d._id }}</span>
+            <span>₹{{ '%.2f'|format(d.revenue) }} ({{ d.count }} orders)</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>Top Selling Items</h5>
+      <ul class="list-group list-group-flush">
+        {% for t in top_items %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ t.name }}</span>
+            <span>{{ t.qty_sold }} pcs — ₹{{ '%.2f'|format(t.revenue) }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card p-3 mt-4">
+  <h5>Inactive Customers (last 30 days)</h5>
+  <ul class="list-group list-group-flush">
+    {% for u in inactive_customers %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ u.name }}</span><span class="text-muted">{{ u.email }}</span>
+      </li>
+    {% else %}
+      <li class="list-group-item">None 🎉</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
